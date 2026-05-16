@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analytics Type Trainer — WGU OA Prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F2EDE2;
+    --bg-grain: #EBE5D7;
+    --surface: #FFFFFF;
+    --surface-2: #FAF6EC;
+    --ink: #161412;
+    --ink-soft: #4A4540;
+    --ink-mute: #8A847B;
+    --line: #DAD2C0;
+    --line-soft: #E8E1D0;
+
+    --descriptive: #1F5063;
+    --descriptive-tint: #DDE9EC;
+    --diagnostic: #B85A2A;
+    --diagnostic-tint: #F2DECC;
+    --predictive: #50397A;
+    --predictive-tint: #E3DAEE;
+    --prescriptive: #3D6238;
+    --prescriptive-tint: #DCE5D5;
+
+    --accent: #C99529;
+    --error: #A8341F;
+    --success: #3D6238;
+
+    --radius-sm: 4px;
+    --radius: 8px;
+    --radius-lg: 14px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-image:
+      radial-gradient(circle at 25% 15%, rgba(201, 149, 41, 0.04) 0%, transparent 40%),
+      radial-gradient(circle at 75% 85%, rgba(31, 80, 99, 0.04) 0%, transparent 40%);
+    background-attachment: fixed;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.25'/%3E%3C/svg%3E");
+    opacity: 0.35;
+    z-index: 1;
+    mix-blend-mode: multiply;
+  }
+
+  .app {
+    position: relative;
+    z-index: 2;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+  }
+
+  /* Header */
+  header.masthead {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 28px;
+    margin-bottom: 36px;
+  }
+
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .eyebrow::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  h1.title {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(40px, 6vw, 64px);
+    line-height: 0.96;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+
+  h1.title em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--diagnostic);
+  }
+
+  .subtitle {
+    font-size: 17px;
+    color: var(--ink-soft);
+    max-width: 640px;
+    line-height: 1.5;
+  }
+
+  /* Mode tabs */
+  nav.modes {
+    display: flex;
+    gap: 4px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 4px;
+    margin-bottom: 32px;
+    max-width: fit-content;
+  }
+
+  .mode-btn {
+    background: transparent;
+    border: none;
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    letter-spacing: -0.01em;
+  }
+
+  .mode-btn:hover { color: var(--ink); }
+
+  .mode-btn.active {
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  /* Filter chips */
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+
+  .chip {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 14px;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .chip:hover { border-color: var(--ink-soft); color: var(--ink); }
+  .chip.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+  .chip-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .chip-dot.descriptive { background: var(--descriptive); }
+  .chip-dot.diagnostic { background: var(--diagnostic); }
+  .chip-dot.predictive { background: var(--predictive); }
+  .chip-dot.prescriptive { background: var(--prescriptive); }
+
+  /* Flashcard */
+  .card-area {
+    perspective: 2000px;
+    margin-bottom: 24px;
+  }
+
+  .flashcard {
+    position: relative;
+    min-height: 340px;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.34, 1.4, 0.64, 1);
+  }
+
+  .flashcard.flipped { transform: rotateY(180deg); }
+
+  .face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 48px 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.6) inset,
+      0 2px 8px rgba(22, 20, 18, 0.04),
+      0 16px 40px -16px rgba(22, 20, 18, 0.12);
+  }
+
+  .face-back {
+    transform: rotateY(180deg);
+    background: var(--surface-2);
+  }
+
+  .face-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-bottom: 24px;
+  }
+
+  .face-prompt {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(24px, 3.5vw, 36px);
+    line-height: 1.15;
+    letter-spacing: -0.018em;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+
+  .face-prompt em {
+    font-style: italic;
+    color: var(--diagnostic);
+  }
+
+  .face-hint {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-mute);
+    margin-top: auto;
+  }
+
+  .answer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px 8px 12px;
+    border-radius: 100px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    width: fit-content;
+  }
+
+  .answer-pill::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  .answer-pill.descriptive { background: var(--descriptive-tint); color: var(--descriptive); }
+  .answer-pill.descriptive::before { background: var(--descriptive); }
+  .answer-pill.diagnostic { background: var(--diagnostic-tint); color: var(--diagnostic); }
+  .answer-pill.diagnostic::before { background: var(--diagnostic); }
+  .answer-pill.predictive { background: var(--predictive-tint); color: var(--predictive); }
+  .answer-pill.predictive::before { background: var(--predictive); }
+  .answer-pill.prescriptive { background: var(--prescriptive-tint); color: var(--prescriptive); }
+  .answer-pill.prescriptive::before { background: var(--prescriptive); }
+
+  .face-explanation {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+
+  .face-explanation strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* Navigation */
+  .card-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .counter {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+
+  .counter strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .nav-btns {
+    display: flex;
+    gap: 8px;
+  }
+
+  .nav-btn {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nav-btn:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .nav-btn:disabled:hover { background: var(--surface); color: var(--ink); border-color: var(--line); }
+
+  .nav-btn-primary {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+
+  /* Quiz mode */
+  .quiz-setup {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    text-align: center;
+  }
+
+  .quiz-setup h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 32px;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+
+  .quiz-setup p {
+    color: var(--ink-soft);
+    margin-bottom: 28px;
+    font-size: 15px;
+  }
+
+  .length-options {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+
+  .length-btn {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    font-weight: 500;
+    padding: 16px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 80px;
+  }
+
+  .length-btn:hover { border-color: var(--ink); }
+
+  .length-btn.selected {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+
+  .length-btn small {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 400;
+    margin-top: 4px;
+    opacity: 0.7;
+  }
+
+  .start-btn {
+    background: var(--diagnostic);
+    color: var(--bg);
+    border: none;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 14px 36px;
+    border-radius: 8px;
+    cursor: pointer;
+    letter-spacing: 0.01em;
+    transition: all 0.2s ease;
+  }
+
+  .start-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px -8px rgba(184, 90, 42, 0.5);
+  }
+
+  /* Quiz question */
+  .progress {
+    height: 4px;
+    background: var(--line-soft);
+    border-radius: 100px;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--ink);
+    border-radius: 100px;
+    transition: width 0.4s ease;
+  }
+
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-mute);
+    margin-bottom: 24px;
+  }
+
+  .progress-meta .score-pos { color: var(--success); }
+  .progress-meta .score-neg { color: var(--error); }
+
+  .quiz-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 40px 48px;
+    margin-bottom: 16px;
+  }
+
+  .question-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-bottom: 20px;
+  }
+
+  .question-text {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(22px, 3vw, 30px);
+    line-height: 1.25;
+    letter-spacing: -0.018em;
+    color: var(--ink);
+    margin-bottom: 32px;
+  }
+
+  .question-text em {
+    font-style: italic;
+    color: var(--diagnostic);
+  }
+
+  .options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  @media (max-width: 600px) {
+    .options { grid-template-columns: 1fr; }
+    .face { padding: 32px 24px; }
+    .quiz-card { padding: 28px 22px; }
+  }
+
+  .option-btn {
+    background: var(--surface);
+    border: 1.5px solid var(--line);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 18px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--ink);
+    transform: translateY(-1px);
+  }
+
+  .option-btn:disabled { cursor: not-allowed; }
+
+  .option-btn .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .option-btn.descriptive .dot { background: var(--descriptive); }
+  .option-btn.diagnostic .dot { background: var(--diagnostic); }
+  .option-btn.predictive .dot { background: var(--predictive); }
+  .option-btn.prescriptive .dot { background: var(--prescriptive); }
+
+  .option-btn.correct {
+    background: var(--prescriptive-tint);
+    border-color: var(--success);
+    color: var(--success);
+  }
+  .option-btn.incorrect {
+    background: #F5DAD2;
+    border-color: var(--error);
+    color: var(--error);
+  }
+  .option-btn.reveal-correct {
+    border-color: var(--success);
+    background: var(--prescriptive-tint);
+  }
+
+  .feedback {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--ink);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-top: 16px;
+    display: none;
+  }
+
+  .feedback.show { display: block; }
+  .feedback.correct { border-left-color: var(--success); }
+  .feedback.incorrect { border-left-color: var(--error); }
+
+  .feedback-header {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .feedback.correct .feedback-header { color: var(--success); }
+  .feedback.incorrect .feedback-header { color: var(--error); }
+
+  .feedback-text {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+  .feedback-text strong { color: var(--ink); font-weight: 600; }
+
+  .next-btn-row {
+    margin-top: 16px;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  /* Results */
+  .results {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 48px;
+    text-align: center;
+  }
+
+  .results-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-bottom: 16px;
+  }
+
+  .results-score {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(80px, 14vw, 140px);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    margin-bottom: 4px;
+  }
+  .results-score em {
+    font-style: italic;
+    font-size: 0.5em;
+    color: var(--ink-mute);
+    font-weight: 300;
+  }
+
+  .results-label {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 22px;
+    color: var(--ink-soft);
+    margin-bottom: 32px;
+  }
+
+  .results-breakdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 32px;
+    text-align: left;
+  }
+
+  @media (max-width: 600px) {
+    .results-breakdown { grid-template-columns: repeat(2, 1fr); }
+    .results { padding: 32px 22px; }
+  }
+
+  .breakdown-cell {
+    padding: 16px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    border-top: 3px solid;
+  }
+
+  .breakdown-cell.descriptive { border-top-color: var(--descriptive); }
+  .breakdown-cell.diagnostic { border-top-color: var(--diagnostic); }
+  .breakdown-cell.predictive { border-top-color: var(--predictive); }
+  .breakdown-cell.prescriptive { border-top-color: var(--prescriptive); }
+
+  .breakdown-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-bottom: 6px;
+  }
+
+  .breakdown-value {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .breakdown-value em {
+    font-style: italic;
+    font-size: 14px;
+    color: var(--ink-mute);
+  }
+
+  .results-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* Reference */
+  .ref-intro {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    margin-bottom: 36px;
+    max-width: 720px;
+  }
+
+  .ref-section {
+    margin-bottom: 48px;
+    border-top: 1px solid var(--line);
+    padding-top: 32px;
+  }
+
+  .ref-section:first-of-type { border-top: none; padding-top: 0; }
+
+  .ref-type-header {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 8px;
+  }
+
+  .ref-type-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+  }
+
+  .ref-type-name {
+    font-family: 'Fraunces', serif;
+    font-size: 36px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .ref-type-name.descriptive { color: var(--descriptive); }
+  .ref-type-name.diagnostic { color: var(--diagnostic); }
+  .ref-type-name.predictive { color: var(--predictive); }
+  .ref-type-name.prescriptive { color: var(--prescriptive); }
+
+  .ref-question {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--ink-mute);
+    margin-bottom: 24px;
+    letter-spacing: 0.01em;
+  }
+
+  .ref-block {
+    margin-bottom: 20px;
+  }
+
+  .ref-block-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+
+  .ref-words {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .ref-word {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 14px;
+    color: var(--ink);
+  }
+
+  .ref-phrases {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ref-phrase {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid;
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+
+  .ref-phrase.descriptive { border-left-color: var(--descriptive); }
+  .ref-phrase.diagnostic { border-left-color: var(--diagnostic); }
+  .ref-phrase.predictive { border-left-color: var(--predictive); }
+  .ref-phrase.prescriptive { border-left-color: var(--prescriptive); }
+
+  .ambig-table {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+
+  .ambig-row {
+    display: grid;
+    grid-template-columns: 1fr 180px;
+    gap: 16px;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--line-soft);
+    align-items: center;
+  }
+
+  .ambig-row:last-child { border-bottom: none; }
+
+  .ambig-row.header {
+    background: var(--surface-2);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    font-weight: 600;
+  }
+
+  .ambig-phrase {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--ink);
+  }
+
+  .ambig-type {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .ambig-type.descriptive { color: var(--descriptive); }
+  .ambig-type.diagnostic { color: var(--diagnostic); }
+  .ambig-type.predictive { color: var(--predictive); }
+  .ambig-type.prescriptive { color: var(--prescriptive); }
+
+  @media (max-width: 600px) {
+    .ambig-row { grid-template-columns: 1fr; gap: 6px; }
+    .ambig-row.header { display: none; }
+    .ambig-type { font-size: 11px; }
+  }
+
+  /* Hidden mode containers */
+  .mode-view { display: none; }
+  .mode-view.active { display: block; }
+
+  /* Stats footer */
+  .stats {
+    margin-top: 60px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-mute);
+  }
+
+  .stats strong { color: var(--ink); font-weight: 600; }
+
+  /* Animations */
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .mode-view.active > * {
+    animation: slideIn 0.4s ease backwards;
+  }
+
+  .mode-view.active > *:nth-child(1) { animation-delay: 0.05s; }
+  .mode-view.active > *:nth-child(2) { animation-delay: 0.1s; }
+  .mode-view.active > *:nth-child(3) { animation-delay: 0.15s; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="masthead">
+    <div class="eyebrow">WGU OEX Assessment & Learning Analytics</div>
+    <h1 class="title">The Analytics Type <em>Trainer</em></h1>
+    <p class="subtitle">Drill the diagnostic keywords that separate Descriptive, Diagnostic, Predictive, and Prescriptive analytics. Built for the kind of OA traps where one word in a purpose clause flips the answer.</p>
+  </header>
+
+  <nav class="modes" role="tablist">
+    <button class="mode-btn active" data-mode="flashcards">Flashcards</button>
+    <button class="mode-btn" data-mode="quiz">Quiz</button>
+    <button class="mode-btn" data-mode="reference">Reference</button>
+  </nav>
+
+  <!-- FLASHCARDS -->
+  <section class="mode-view active" id="view-flashcards">
+    <div class="filters" id="filter-chips"></div>
+
+    <div class="card-nav">
+      <div class="counter"><strong id="cur-idx">1</strong> / <span id="cur-total">0</span></div>
+      <div class="nav-btns">
+        <button class="nav-btn" id="shuffle-btn">↻ Shuffle</button>
+      </div>
+    </div>
+
+    <div class="card-area">
+      <div class="flashcard" id="flashcard">
+        <div class="face face-front">
+          <div class="face-label" id="card-category">Verb</div>
+          <div class="face-prompt" id="card-front"></div>
+          <div class="face-hint">Click card to reveal answer</div>
+        </div>
+        <div class="face face-back">
+          <div class="answer-pill" id="card-answer-pill"></div>
+          <div class="face-explanation" id="card-explanation"></div>
+          <div class="face-hint">Click to flip back</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-nav">
+      <div class="nav-btns">
+        <button class="nav-btn" id="prev-btn">← Previous</button>
+        <button class="nav-btn nav-btn-primary" id="next-btn">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="mode-view" id="view-quiz">
+    <div id="quiz-setup-view">
+      <div class="quiz-setup">
+        <h2>Ready to drill?</h2>
+        <p>Mixed questions across all four analytics types, including ambiguous-verb traps and full scenario stems.</p>
+        <div class="length-options" id="length-options">
+          <button class="length-btn selected" data-count="10">10<small>quick</small></button>
+          <button class="length-btn" data-count="20">20<small>standard</small></button>
+          <button class="length-btn" data-count="40">40<small>marathon</small></button>
+        </div>
+        <button class="start-btn" id="start-quiz-btn">Begin Quiz</button>
+      </div>
+    </div>
+
+    <div id="quiz-active-view" style="display: none;">
+      <div class="progress"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="progress-meta">
+        <span><strong id="q-num">1</strong> / <span id="q-total">10</span></span>
+        <span><span class="score-pos">✓ <span id="score-correct">0</span></span>&nbsp;&nbsp;<span class="score-neg">✗ <span id="score-wrong">0</span></span></span>
+      </div>
+
+      <div class="quiz-card">
+        <div class="question-label" id="q-category-label">Phrase</div>
+        <div class="question-text" id="q-text"></div>
+        <div class="options" id="q-options"></div>
+        <div class="feedback" id="q-feedback">
+          <div class="feedback-header" id="fb-header"></div>
+          <div class="feedback-text" id="fb-text"></div>
+        </div>
+        <div class="next-btn-row" id="next-row" style="display: none;">
+          <button class="nav-btn nav-btn-primary" id="quiz-next-btn">Next →</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="quiz-results-view" style="display: none;">
+      <div class="results">
+        <div class="results-eyebrow">Quiz Complete</div>
+        <div class="results-score"><span id="final-correct">0</span><em>/<span id="final-total">10</span></em></div>
+        <div class="results-label" id="final-message">Solid run.</div>
+        <div class="results-breakdown" id="breakdown"></div>
+        <div class="results-actions">
+          <button class="nav-btn nav-btn-primary" id="retry-btn">Try Again</button>
+          <button class="nav-btn" id="back-setup-btn">Change Length</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REFERENCE -->
+  <section class="mode-view" id="view-reference">
+    <p class="ref-intro">The framework distills to four questions. Match the verb in the scenario's purpose clause to the question it answers — that mapping is the answer.</p>
+    <div id="reference-content"></div>
+  </section>
+
+  <div class="stats">
+    <span>Cards in deck: <strong id="stat-cards">0</strong></span>
+    <span>Best quiz score: <strong id="stat-best">—</strong></span>
+    <span>Mastered: <strong id="stat-mastered">0</strong></span>
+  </div>
+
+</div>
+
+<script>
+// ============================================================
+// CARD DATA
+// ============================================================
+const CARDS = [
+  // ===== DESCRIPTIVE - VERBS =====
+  { front: "review", type: "descriptive", category: "verb", explanation: "<strong>Review</strong> means looking at existing data without forecasting or recommending action. Pure descriptive — it summarizes current or past state." },
+  { front: "summarize", type: "descriptive", category: "verb", explanation: "<strong>Summarize</strong> condenses what happened into a digestible view. The output is a description, not a prediction or recommendation." },
+  { front: "monitor", type: "descriptive", category: "verb", explanation: "<strong>Monitor</strong> means tracking current state over time — a continuous descriptive snapshot." },
+  { front: "report on", type: "descriptive", category: "verb", explanation: "<strong>Report on</strong> produces a summary document or dashboard. Descriptive by definition — it describes what is." },
+  { front: "observe", type: "descriptive", category: "verb", explanation: "<strong>Observe</strong> captures what is happening. No causal investigation, no forecast, no recommendation — just description." },
+  { front: "track (current state)", type: "descriptive", category: "verb", explanation: "<strong>Track</strong> records ongoing data points. As long as it's not building a forecast, it's descriptive." },
+  { front: "aggregate", type: "descriptive", category: "verb", explanation: "<strong>Aggregate</strong> combines data into totals or averages — a classic descriptive output." },
+  { front: "display on a dashboard", type: "descriptive", category: "verb", explanation: "<strong>Dashboards</strong> are the canonical descriptive artifact. They show current and historical state." },
+
+  // ===== DESCRIPTIVE - PHRASES =====
+  { front: "to see how students are performing", type: "descriptive", category: "phrase", explanation: "<strong>See how</strong> = observe current state. Descriptive. No 'why,' no 'will,' no 'should.'" },
+  { front: "to summarize completion rates", type: "descriptive", category: "phrase", explanation: "<strong>Summarize</strong> is a signature descriptive verb. The output is a summary of past behavior — what happened." },
+  { front: "to track engagement across the unit", type: "descriptive", category: "phrase", explanation: "<strong>Tracking engagement</strong> produces an ongoing record of state. Descriptive." },
+  { front: "for review by the coordinator", type: "descriptive", category: "phrase", explanation: "If the purpose clause stops at <strong>review</strong> (no action allocation, no forecast, no causal investigation), it's descriptive." },
+  { front: "to display engagement metrics on a dashboard", type: "descriptive", category: "phrase", explanation: "<strong>Dashboard display</strong> is descriptive. It presents current state for human inspection." },
+  { front: "to identify which students passed the unit", type: "descriptive", category: "phrase", explanation: "Identifying who <strong>currently</strong> meets a criterion is descriptive — it describes the present state of a group." },
+
+  // ===== DIAGNOSTIC - VERBS =====
+  { front: "investigate (causes)", type: "diagnostic", category: "verb", explanation: "<strong>Investigate</strong> when paired with causes, reasons, or 'why' is the signature of diagnostic analytics." },
+  { front: "diagnose", type: "diagnostic", category: "verb", explanation: "<strong>Diagnose</strong> literally means identifying the cause of a condition. Always diagnostic." },
+  { front: "drill down", type: "diagnostic", category: "verb", explanation: "<strong>Drill down</strong> means probing beneath a surface pattern to find what's driving it. Diagnostic." },
+  { front: "examine why", type: "diagnostic", category: "verb", explanation: "Any phrase containing <strong>why</strong> as the analytic target is diagnostic. 'Why did this happen?' is the diagnostic question." },
+  { front: "explain (a pattern)", type: "diagnostic", category: "verb", explanation: "<strong>Explain</strong> generates a causal account. The output is a 'because' — the signature of diagnostic." },
+  { front: "attribute (an outcome to a cause)", type: "diagnostic", category: "verb", explanation: "<strong>Attribute</strong> assigns an outcome to a cause. Diagnostic." },
+
+  // ===== DIAGNOSTIC - PHRASES =====
+  { front: "to understand why students scored low on Module 3", type: "diagnostic", category: "phrase", explanation: "<strong>Why</strong> is the cleanest diagnostic signal. The purpose is causal explanation, not summary or forecast." },
+  { front: "to investigate the cause of declining engagement", type: "diagnostic", category: "phrase", explanation: "<strong>Investigate the cause</strong> — explicit diagnostic vocabulary. Looking for what's driving the pattern." },
+  { front: "to determine why certain schools underperform", type: "diagnostic", category: "phrase", explanation: "<strong>Determine why</strong> is diagnostic, not descriptive. The 'why' converts an otherwise ambiguous verb." },
+  { front: "to identify the factors that led to poor results", type: "diagnostic", category: "phrase", explanation: "<strong>Factors that led to</strong> = causal antecedents. Diagnostic." },
+  { front: "to analyze the reasons for the achievement gap", type: "diagnostic", category: "phrase", explanation: "<strong>Reasons for</strong> is diagnostic vocabulary. The analytic output is a causal explanation." },
+  { front: "to examine the root cause of misconceptions", type: "diagnostic", category: "phrase", explanation: "<strong>Root cause</strong> is the defining noun of diagnostic analytics." },
+
+  // ===== PREDICTIVE - VERBS =====
+  { front: "predict", type: "predictive", category: "verb", explanation: "<strong>Predict</strong> generates a forecast of future state. The signature predictive verb." },
+  { front: "forecast", type: "predictive", category: "verb", explanation: "<strong>Forecast</strong> projects current patterns into the future. Always predictive." },
+  { front: "anticipate", type: "predictive", category: "verb", explanation: "<strong>Anticipate</strong> means predicting what's coming. Predictive." },
+  { front: "project (a future outcome)", type: "predictive", category: "verb", explanation: "<strong>Project</strong> in the sense of extrapolating is predictive. Watch for 'project' meaning 'school project' — context matters." },
+  { front: "flag (at-risk)", type: "predictive", category: "verb", explanation: "<strong>Flag at-risk</strong> means tagging learners predicted to fail. Predictive — it's an early-warning forecast." },
+  { front: "estimate (likelihood)", type: "predictive", category: "verb", explanation: "<strong>Estimate likelihood</strong> = probability of a future outcome. Predictive." },
+
+  // ===== PREDICTIVE - PHRASES =====
+  { front: "to predict which students will pass the final", type: "predictive", category: "phrase", explanation: "<strong>Will pass</strong> = future tense + outcome forecast. Predictive." },
+  { front: "to forecast end-of-term grades", type: "predictive", category: "phrase", explanation: "<strong>Forecast</strong> + future endpoint = predictive analytics." },
+  { front: "to identify students at risk of failing", type: "predictive", category: "phrase", explanation: "<strong>At risk of failing</strong> is forecast language — the failure hasn't happened yet, the analytics is predicting it." },
+  { front: "to estimate how many learners will complete the course", type: "predictive", category: "phrase", explanation: "<strong>Estimate + will complete</strong> = numerical forecast of future state. Predictive." },
+  { front: "to anticipate dropout rates", type: "predictive", category: "phrase", explanation: "<strong>Anticipate</strong> is forecasting future events. Predictive." },
+  { front: "to flag learners likely to struggle", type: "predictive", category: "phrase", explanation: "<strong>Likely to</strong> is probabilistic future framing. Predictive." },
+  { front: "to project enrollment for next term", type: "predictive", category: "phrase", explanation: "<strong>Project enrollment</strong> = extrapolate to future numbers. Predictive." },
+
+  // ===== PRESCRIPTIVE - VERBS =====
+  { front: "recommend (an action)", type: "prescriptive", category: "verb", explanation: "<strong>Recommend</strong> is the signature prescriptive verb. Output is an action proposal." },
+  { front: "prescribe", type: "prescriptive", category: "verb", explanation: "<strong>Prescribe</strong> literally names this analytics type. Always prescriptive." },
+  { front: "allocate (resources)", type: "prescriptive", category: "verb", explanation: "<strong>Allocate</strong> distributes resources based on need. The decision component makes it prescriptive." },
+  { front: "advise (on action)", type: "prescriptive", category: "verb", explanation: "<strong>Advise</strong> produces an action recommendation. Prescriptive." },
+  { front: "develop (an action plan)", type: "prescriptive", category: "verb", explanation: "<strong>Develop a plan</strong> for intervention is prescriptive — it produces a decision about what to do." },
+  { front: "direct (support)", type: "prescriptive", category: "verb", explanation: "<strong>Direct support to</strong> = decision about where action goes. Prescriptive." },
+
+  // ===== PRESCRIPTIVE - PHRASES =====
+  { front: "to determine which schools need additional support", type: "prescriptive", category: "phrase", explanation: "The classic trap. <strong>'Need additional support'</strong> is resource allocation language — prescriptive. The verb 'determine' is ambiguous, but 'additional support' is the action being decided." },
+  { front: "to recommend interventions for struggling students", type: "prescriptive", category: "phrase", explanation: "<strong>Recommend interventions</strong> = explicit prescriptive output." },
+  { front: "to allocate tutoring resources", type: "prescriptive", category: "phrase", explanation: "<strong>Allocate</strong> is a decision about where resources go. Prescriptive." },
+  { front: "to decide which strategy to implement", type: "prescriptive", category: "phrase", explanation: "<strong>Decide which strategy</strong> = picking an action plan. Prescriptive." },
+  { front: "to develop a remediation plan", type: "prescriptive", category: "phrase", explanation: "<strong>Develop a remediation plan</strong> is an action recommendation. Prescriptive." },
+  { front: "to assign students to appropriate learning paths", type: "prescriptive", category: "phrase", explanation: "<strong>Assign to learning paths</strong> = action allocation per student. Prescriptive." },
+
+  // ===== AMBIGUOUS VERBS (THE TRAPS) =====
+  { front: "to identify students who failed the unit", type: "descriptive", category: "ambiguous", explanation: "<strong>'Identify'</strong> is one of the most ambiguous verbs. Here it's identifying a current state — who already failed. That's descriptive. The failure has already happened." },
+  { front: "to identify why scores dropped", type: "diagnostic", category: "ambiguous", explanation: "<strong>'Identify'</strong> + <strong>'why'</strong> = diagnostic. The 'why' is the diagnostic keyword that overrides the ambiguous verb." },
+  { front: "to identify students at risk of failing the final", type: "predictive", category: "ambiguous", explanation: "<strong>'Identify'</strong> + <strong>'at risk of'</strong> (future) = predictive. The risk hasn't materialized — the analytics is forecasting it." },
+  { front: "to identify which interventions to apply", type: "prescriptive", category: "ambiguous", explanation: "<strong>'Identify which interventions'</strong> = picking an action. The object 'interventions' is the prescriptive signal." },
+  { front: "to determine how students performed", type: "descriptive", category: "ambiguous", explanation: "<strong>'Determine'</strong> with 'how performed' = summarize current state. Descriptive." },
+  { front: "to determine why students underperformed", type: "diagnostic", category: "ambiguous", explanation: "<strong>'Determine'</strong> + <strong>'why'</strong> = diagnostic. 'Why' is the override." },
+  { front: "to determine which students will fail", type: "predictive", category: "ambiguous", explanation: "<strong>'Determine'</strong> + <strong>'will fail'</strong> = forecasting future outcome. Predictive." },
+  { front: "to determine what action to take", type: "prescriptive", category: "ambiguous", explanation: "<strong>'Determine what action'</strong> = decide on intervention. Prescriptive." },
+  { front: "to analyze data to see current performance", type: "descriptive", category: "ambiguous", explanation: "<strong>'Analyze'</strong> + <strong>'see current'</strong> = describe state. Descriptive." },
+  { front: "to analyze why scores fell last quarter", type: "diagnostic", category: "ambiguous", explanation: "<strong>'Analyze why'</strong> = causal investigation. Diagnostic." },
+  { front: "to analyze patterns to forecast outcomes", type: "predictive", category: "ambiguous", explanation: "<strong>'Forecast'</strong> as the endpoint of analysis = predictive. The analyzing is just the input." },
+  { front: "to analyze data to decide next steps", type: "prescriptive", category: "ambiguous", explanation: "<strong>'Decide next steps'</strong> = action determination. Prescriptive." },
+  { front: "to see which students currently need help", type: "descriptive", category: "ambiguous", explanation: "<strong>'See which currently need help'</strong> stops at observation. No allocation, no plan — descriptive. The instant it becomes 'allocate help,' it flips to prescriptive." },
+  { front: "to determine which classrooms need extra teaching aides", type: "prescriptive", category: "ambiguous", explanation: "<strong>'Need extra teaching aides'</strong> is resource allocation. Same structure as the 'need additional support' trap — prescriptive." },
+
+  // ===== FULL SCENARIOS =====
+  { front: "A history coordinator reviews rubric scores from practice presentations entered into the LMS to determine which schools need additional support before the district-wide fair.", type: "prescriptive", category: "scenario", explanation: "Future-tense framing ('before the fair') primes <strong>predictive</strong>, and the rubric-scoring activity primes <strong>descriptive</strong>. Both are decoys. The <strong>purpose clause</strong> ('determine which schools need additional support') is action allocation — prescriptive." },
+  { front: "A learning designer reviews dashboard data showing average module completion times across all enrolled students to summarize engagement for the quarterly stakeholder report.", type: "descriptive", category: "scenario", explanation: "Stops at <strong>summarize for a report</strong>. No causal analysis, no forecast, no action. Pure descriptive." },
+  { front: "After noticing a 15-point score drop in Module 4, an instructor pulls quiz item analytics, time-on-page data, and forum discussion records to identify what's causing learners to struggle with that specific module.", type: "diagnostic", category: "scenario", explanation: "The keyword is <strong>'what's causing'</strong>. This is root-cause investigation of an observed pattern. Diagnostic." },
+  { front: "An LMS algorithm uses each student's first-three-week login patterns, quiz scores, and assignment submission times to flag learners likely to withdraw from the course before week 10.", type: "predictive", category: "scenario", explanation: "<strong>'Likely to withdraw'</strong> + <strong>'before week 10'</strong> = forecasting a future event. Predictive. The algorithm produces a probability/flag, not a description or recommendation." },
+  { front: "A district analytics team examines five years of standardized test data, demographic breakdowns, and program participation records to understand why one school consistently outperforms others with similar populations.", type: "diagnostic", category: "scenario", explanation: "<strong>'Understand why'</strong> is the diagnostic keyword. The output is a causal explanation, not a forecast or recommendation." },
+  { front: "Based on early-warning flags from the LMS, an academic advisor uses an analytics tool that recommends specific tutoring sessions, peer-mentor pairings, and content reviews for each flagged student.", type: "prescriptive", category: "scenario", explanation: "<strong>Recommends specific actions</strong> per student — explicit prescriptive output. The early-warning flag is predictive input, but the analytics process described here is generating recommendations." },
+  { front: "A workforce training manager pulls completion certificates, time-to-completion stats, and assessment scores from the LMS for inclusion in the annual learning & development report.", type: "descriptive", category: "scenario", explanation: "<strong>'For inclusion in the report'</strong> = summarize for reporting. No why, no will, no should. Descriptive." },
+  { front: "Using current grade trends, prior-term performance, and assignment submission patterns, a course platform estimates each student's projected final grade and emails it to their advisor weekly.", type: "predictive", category: "scenario", explanation: "<strong>'Projected final grade'</strong> = forecasted future outcome. Predictive." },
+  { front: "An instructional coach reviews student responses to a diagnostic pre-assessment and analyzes which prerequisite concepts learners most commonly missed to figure out which foundational lessons to reteach.", type: "prescriptive", category: "scenario", explanation: "The diagnostic pre-assessment and the analysis of misses are <strong>inputs</strong>. The endpoint — <strong>'which lessons to reteach'</strong> — is an action decision. Prescriptive." },
+];
+
+// ============================================================
+// REFERENCE CONTENT
+// ============================================================
+const REFERENCE = [
+  {
+    type: "descriptive",
+    name: "Descriptive",
+    question: "What happened? / What is happening?",
+    verbs: ["review", "summarize", "report", "monitor", "observe", "track", "describe", "aggregate", "log", "characterize", "display", "present"],
+    phrases: [
+      "to see how students are performing",
+      "to summarize completion rates",
+      "to report on average scores",
+      "for review of current performance",
+      "to display engagement metrics on a dashboard",
+      "to identify which students passed",
+    ],
+  },
+  {
+    type: "diagnostic",
+    name: "Diagnostic",
+    question: "Why did it happen?",
+    verbs: ["investigate", "diagnose", "drill down", "examine why", "probe", "explain", "attribute", "analyze cause"],
+    phrases: [
+      "to understand why students scored low on Module 3",
+      "to investigate the cause of declining engagement",
+      "to determine why certain schools underperform",
+      "to identify the factors that led to poor results",
+      "to examine the root cause of misconceptions",
+    ],
+  },
+  {
+    type: "predictive",
+    name: "Predictive",
+    question: "What will happen?",
+    verbs: ["predict", "forecast", "anticipate", "project", "estimate (future)", "flag at-risk", "model outcomes", "likely to"],
+    phrases: [
+      "to predict which students will pass the final",
+      "to forecast end-of-term grades",
+      "to identify students at risk of failing",
+      "to anticipate dropout rates",
+      "to flag learners likely to struggle",
+    ],
+  },
+  {
+    type: "prescriptive",
+    name: "Prescriptive",
+    question: "What should we do?",
+    verbs: ["recommend", "prescribe", "allocate", "advise", "develop a plan", "direct resources", "assign", "decide intervention"],
+    phrases: [
+      "to determine which schools need additional support",
+      "to recommend interventions for struggling students",
+      "to allocate tutoring resources",
+      "to decide which strategy to implement",
+      "to develop a remediation plan",
+      "to assign students to appropriate learning paths",
+    ],
+  },
+];
+
+const AMBIGUOUS = [
+  { phrase: "identify students who failed", type: "descriptive" },
+  { phrase: "identify why scores dropped", type: "diagnostic" },
+  { phrase: "identify students at risk of failing", type: "predictive" },
+  { phrase: "identify which interventions to apply", type: "prescriptive" },
+  { phrase: "determine how students performed", type: "descriptive" },
+  { phrase: "determine why students underperformed", type: "diagnostic" },
+  { phrase: "determine which students will fail", type: "predictive" },
+  { phrase: "determine which schools need additional support", type: "prescriptive" },
+  { phrase: "analyze data to see current performance", type: "descriptive" },
+  { phrase: "analyze why scores fell", type: "diagnostic" },
+  { phrase: "analyze patterns to forecast outcomes", type: "predictive" },
+  { phrase: "analyze to decide next steps", type: "prescriptive" },
+  { phrase: "see which students need help (currently)", type: "descriptive" },
+  { phrase: "allocate help to students who need it", type: "prescriptive" },
+];
+
+// ============================================================
+// STATE
+// ============================================================
+const TYPES = ["descriptive", "diagnostic", "predictive", "prescriptive"];
+const TYPE_LABELS = { descriptive: "Descriptive", diagnostic: "Diagnostic", predictive: "Predictive", prescriptive: "Prescriptive" };
+const CATEGORY_LABELS = { verb: "Verb", phrase: "Purpose Clause", ambiguous: "Ambiguous Verb Trap", scenario: "Full Scenario" };
+
+let state = {
+  filter: "all",
+  cardIdx: 0,
+  filteredCards: [],
+  flipped: false,
+  quiz: {
+    questions: [],
+    idx: 0,
+    correct: 0,
+    wrong: 0,
+    answered: false,
+    length: 10,
+    breakdown: { descriptive: { c: 0, t: 0 }, diagnostic: { c: 0, t: 0 }, predictive: { c: 0, t: 0 }, prescriptive: { c: 0, t: 0 } },
+  },
+};
+
+// ============================================================
+// UTILITIES
+// ============================================================
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function loadStat(key, def) {
+  try {
+    const v = localStorage.getItem("at_" + key);
+    return v === null ? def : JSON.parse(v);
+  } catch (e) { return def; }
+}
+function saveStat(key, v) {
+  try { localStorage.setItem("at_" + key, JSON.stringify(v)); } catch (e) {}
+}
+
+// ============================================================
+// MODE SWITCHING
+// ============================================================
+document.querySelectorAll(".mode-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const mode = btn.dataset.mode;
+    document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("active", b === btn));
+    document.querySelectorAll(".mode-view").forEach(v => v.classList.toggle("active", v.id === "view-" + mode));
+  });
+});
+
+// ============================================================
+// FLASHCARDS
+// ============================================================
+function buildFilterChips() {
+  const chips = document.getElementById("filter-chips");
+  const filters = [
+    { key: "all", label: "All", count: CARDS.length },
+    { key: "descriptive", label: "Descriptive", dot: "descriptive", count: CARDS.filter(c => c.type === "descriptive").length },
+    { key: "diagnostic", label: "Diagnostic", dot: "diagnostic", count: CARDS.filter(c => c.type === "diagnostic").length },
+    { key: "predictive", label: "Predictive", dot: "predictive", count: CARDS.filter(c => c.type === "predictive").length },
+    { key: "prescriptive", label: "Prescriptive", dot: "prescriptive", count: CARDS.filter(c => c.type === "prescriptive").length },
+    { key: "cat:ambiguous", label: "Ambiguous Traps", count: CARDS.filter(c => c.category === "ambiguous").length },
+    { key: "cat:scenario", label: "Full Scenarios", count: CARDS.filter(c => c.category === "scenario").length },
+  ];
+  chips.innerHTML = filters.map(f => `
+    <button class="chip ${f.key === state.filter ? 'active' : ''}" data-filter="${f.key}">
+      ${f.dot ? `<span class="chip-dot ${f.dot}"></span>` : ''}
+      ${f.label} <span style="opacity:0.6; font-family: 'JetBrains Mono', monospace; font-size: 11px;">${f.count}</span>
+    </button>
+  `).join("");
+  chips.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => {
+    state.filter = c.dataset.filter;
+    state.cardIdx = 0;
+    buildFilterChips();
+    applyFilter();
+    renderCard();
+  }));
+}
+
+function applyFilter() {
+  if (state.filter === "all") state.filteredCards = [...CARDS];
+  else if (state.filter.startsWith("cat:")) {
+    const cat = state.filter.slice(4);
+    state.filteredCards = CARDS.filter(c => c.category === cat);
+  } else state.filteredCards = CARDS.filter(c => c.type === state.filter);
+}
+
+function renderCard() {
+  const card = state.filteredCards[state.cardIdx];
+  if (!card) return;
+  document.getElementById("card-category").textContent = CATEGORY_LABELS[card.category] || "Card";
+  document.getElementById("card-front").textContent = card.front;
+  document.getElementById("card-answer-pill").className = "answer-pill " + card.type;
+  document.getElementById("card-answer-pill").textContent = TYPE_LABELS[card.type];
+  document.getElementById("card-explanation").innerHTML = card.explanation;
+  document.getElementById("cur-idx").textContent = state.cardIdx + 1;
+  document.getElementById("cur-total").textContent = state.filteredCards.length;
+  document.getElementById("flashcard").classList.toggle("flipped", state.flipped);
+  document.getElementById("prev-btn").disabled = state.cardIdx === 0;
+  document.getElementById("next-btn").disabled = state.cardIdx === state.filteredCards.length - 1;
+}
+
+document.getElementById("flashcard").addEventListener("click", () => {
+  state.flipped = !state.flipped;
+  renderCard();
+});
+document.getElementById("prev-btn").addEventListener("click", (e) => {
+  e.stopPropagation();
+  if (state.cardIdx > 0) { state.cardIdx--; state.flipped = false; renderCard(); }
+});
+document.getElementById("next-btn").addEventListener("click", (e) => {
+  e.stopPropagation();
+  if (state.cardIdx < state.filteredCards.length - 1) { state.cardIdx++; state.flipped = false; renderCard(); }
+});
+document.getElementById("shuffle-btn").addEventListener("click", () => {
+  state.filteredCards = shuffle(state.filteredCards);
+  state.cardIdx = 0;
+  state.flipped = false;
+  renderCard();
+});
+
+// ============================================================
+// QUIZ
+// ============================================================
+document.querySelectorAll(".length-btn").forEach(b => {
+  b.addEventListener("click", () => {
+    document.querySelectorAll(".length-btn").forEach(x => x.classList.toggle("selected", x === b));
+    state.quiz.length = parseInt(b.dataset.count, 10);
+  });
+});
+
+document.getElementById("start-quiz-btn").addEventListener("click", startQuiz);
+document.getElementById("retry-btn").addEventListener("click", startQuiz);
+document.getElementById("back-setup-btn").addEventListener("click", () => {
+  document.getElementById("quiz-setup-view").style.display = "block";
+  document.getElementById("quiz-active-view").style.display = "none";
+  document.getElementById("quiz-results-view").style.display = "none";
+});
+
+function startQuiz() {
+  state.quiz.questions = shuffle(CARDS).slice(0, Math.min(state.quiz.length, CARDS.length));
+  state.quiz.idx = 0;
+  state.quiz.correct = 0;
+  state.quiz.wrong = 0;
+  state.quiz.answered = false;
+  state.quiz.breakdown = { descriptive: { c: 0, t: 0 }, diagnostic: { c: 0, t: 0 }, predictive: { c: 0, t: 0 }, prescriptive: { c: 0, t: 0 } };
+  document.getElementById("quiz-setup-view").style.display = "none";
+  document.getElementById("quiz-active-view").style.display = "block";
+  document.getElementById("quiz-results-view").style.display = "none";
+  document.getElementById("q-total").textContent = state.quiz.questions.length;
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = state.quiz.questions[state.quiz.idx];
+  state.quiz.answered = false;
+  document.getElementById("q-num").textContent = state.quiz.idx + 1;
+  document.getElementById("score-correct").textContent = state.quiz.correct;
+  document.getElementById("score-wrong").textContent = state.quiz.wrong;
+  document.getElementById("progress-fill").style.width = ((state.quiz.idx) / state.quiz.questions.length * 100) + "%";
+  document.getElementById("q-category-label").textContent = CATEGORY_LABELS[q.category];
+  document.getElementById("q-text").textContent = `"${q.front}"`;
+
+  const opts = document.getElementById("q-options");
+  opts.innerHTML = TYPES.map(t => `
+    <button class="option-btn ${t}" data-type="${t}">
+      <span class="dot"></span>${TYPE_LABELS[t]}
+    </button>
+  `).join("");
+  opts.querySelectorAll(".option-btn").forEach(btn => btn.addEventListener("click", () => answerQuestion(btn.dataset.type)));
+
+  document.getElementById("q-feedback").classList.remove("show", "correct", "incorrect");
+  document.getElementById("next-row").style.display = "none";
+}
+
+function answerQuestion(chosen) {
+  if (state.quiz.answered) return;
+  state.quiz.answered = true;
+  const q = state.quiz.questions[state.quiz.idx];
+  const correct = chosen === q.type;
+  state.quiz.breakdown[q.type].t++;
+  if (correct) {
+    state.quiz.correct++;
+    state.quiz.breakdown[q.type].c++;
+  } else {
+    state.quiz.wrong++;
+  }
+  document.getElementById("score-correct").textContent = state.quiz.correct;
+  document.getElementById("score-wrong").textContent = state.quiz.wrong;
+
+  document.querySelectorAll(".option-btn").forEach(btn => {
+    btn.disabled = true;
+    const t = btn.dataset.type;
+    if (t === q.type) btn.classList.add(correct ? "correct" : "reveal-correct");
+    else if (t === chosen) btn.classList.add("incorrect");
+  });
+
+  const fb = document.getElementById("q-feedback");
+  fb.classList.add("show", correct ? "correct" : "incorrect");
+  document.getElementById("fb-header").textContent = correct ? "Correct" : `Incorrect — answer is ${TYPE_LABELS[q.type]}`;
+  document.getElementById("fb-text").innerHTML = q.explanation;
+  document.getElementById("next-row").style.display = "flex";
+}
+
+document.getElementById("quiz-next-btn").addEventListener("click", () => {
+  if (state.quiz.idx < state.quiz.questions.length - 1) {
+    state.quiz.idx++;
+    renderQuestion();
+  } else {
+    finishQuiz();
+  }
+});
+
+function finishQuiz() {
+  document.getElementById("quiz-active-view").style.display = "none";
+  document.getElementById("quiz-results-view").style.display = "block";
+  document.getElementById("final-correct").textContent = state.quiz.correct;
+  document.getElementById("final-total").textContent = state.quiz.questions.length;
+  const pct = state.quiz.correct / state.quiz.questions.length;
+  let msg;
+  if (pct === 1) msg = "Perfect run. You're calibrated.";
+  else if (pct >= 0.9) msg = "Strong. Ready for the OA.";
+  else if (pct >= 0.75) msg = "Solid. Drill the ambiguous traps again.";
+  else if (pct >= 0.5) msg = "Decent foundation. Review the reference sheet.";
+  else msg = "Heavy review needed — check the reference, then drill.";
+  document.getElementById("final-message").textContent = msg;
+
+  const breakdown = document.getElementById("breakdown");
+  breakdown.innerHTML = TYPES.map(t => {
+    const b = state.quiz.breakdown[t];
+    const display = b.t === 0 ? `<span style="color: var(--ink-mute);">—</span>` : `${b.c}<em>/${b.t}</em>`;
+    return `
+      <div class="breakdown-cell ${t}">
+        <div class="breakdown-label">${TYPE_LABELS[t]}</div>
+        <div class="breakdown-value">${display}</div>
+      </div>
+    `;
+  }).join("");
+
+  // Best score
+  const best = loadStat("best", 0);
+  const pctNum = Math.round(pct * 100);
+  if (pctNum > best) {
+    saveStat("best", pctNum);
+    document.getElementById("stat-best").textContent = pctNum + "%";
+  }
+  saveStat("mastered", (loadStat("mastered", 0) + state.quiz.correct));
+  document.getElementById("stat-mastered").textContent = loadStat("mastered", 0);
+}
+
+// ============================================================
+// REFERENCE
+// ============================================================
+function renderReference() {
+  const root = document.getElementById("reference-content");
+  let html = "";
+
+  REFERENCE.forEach(r => {
+    html += `
+      <div class="ref-section">
+        <div class="ref-type-header">
+          <span class="ref-type-dot" style="background: var(--${r.type});"></span>
+          <h2 class="ref-type-name ${r.type}">${r.name}</h2>
+        </div>
+        <div class="ref-question">Answers: ${r.question}</div>
+        <div class="ref-block">
+          <div class="ref-block-label">Signature Verbs</div>
+          <div class="ref-words">${r.verbs.map(v => `<span class="ref-word">${v}</span>`).join("")}</div>
+        </div>
+        <div class="ref-block">
+          <div class="ref-block-label">Purpose-Clause Patterns</div>
+          <div class="ref-phrases">${r.phrases.map(p => `<div class="ref-phrase ${r.type}">"${p}"</div>`).join("")}</div>
+        </div>
+      </div>
+    `;
+  });
+
+  html += `
+    <div class="ref-section">
+      <div class="ref-type-header">
+        <h2 class="ref-type-name" style="color: var(--ink);">Ambiguous Verb Trap Table</h2>
+      </div>
+      <div class="ref-question">Same verb, different completion → different answer</div>
+      <div class="ambig-table">
+        <div class="ambig-row header"><span>Phrase</span><span>Type</span></div>
+        ${AMBIGUOUS.map(a => `
+          <div class="ambig-row">
+            <span class="ambig-phrase">"${a.phrase}"</span>
+            <span class="ambig-type ${a.type}">● ${TYPE_LABELS[a.type]}</span>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+
+    <div class="ref-section">
+      <div class="ref-type-header">
+        <h2 class="ref-type-name" style="color: var(--ink);">The Decision Procedure</h2>
+      </div>
+      <ol style="padding-left: 24px; line-height: 1.7; color: var(--ink-soft); font-size: 16px;">
+        <li><strong style="color: var(--ink);">Ignore the data-collection setup.</strong> Rubrics, LMS, login records, score entry — this is shared scenery across all four types.</li>
+        <li><strong style="color: var(--ink);">Find the purpose clause.</strong> It usually starts with "to..." and explains <em>why</em> the data is being collected or reviewed.</li>
+        <li><strong style="color: var(--ink);">Locate the verb in the purpose clause.</strong> That verb plus its object is the diagnostic keyword.</li>
+        <li><strong style="color: var(--ink);">Map to the framework:</strong>
+          <ul style="margin-top: 8px; padding-left: 20px;">
+            <li>Verb describes a state → <strong style="color: var(--descriptive);">Descriptive</strong></li>
+            <li>Verb investigates a cause → <strong style="color: var(--diagnostic);">Diagnostic</strong></li>
+            <li>Verb forecasts the future → <strong style="color: var(--predictive);">Predictive</strong></li>
+            <li>Verb drives an action or allocation → <strong style="color: var(--prescriptive);">Prescriptive</strong></li>
+          </ul>
+        </li>
+        <li><strong style="color: var(--ink);">If two types could fit,</strong> pick the highest level on the hierarchy that the scenario reaches: <strong style="color: var(--prescriptive);">Prescriptive</strong> > <strong style="color: var(--predictive);">Predictive</strong> > <strong style="color: var(--diagnostic);">Diagnostic</strong> > <strong style="color: var(--descriptive);">Descriptive</strong>. The analytics type is determined by the <em>endpoint</em>.</li>
+      </ol>
+    </div>
+  `;
+
+  root.innerHTML = html;
+}
+
+// ============================================================
+// INIT
+// ============================================================
+buildFilterChips();
+applyFilter();
+renderCard();
+renderReference();
+document.getElementById("stat-cards").textContent = CARDS.length;
+document.getElementById("stat-best").textContent = loadStat("best", 0) ? loadStat("best", 0) + "%" : "—";
+document.getElementById("stat-mastered").textContent = loadStat("mastered", 0);
+
+// Keyboard shortcuts
+document.addEventListener("keydown", (e) => {
+  const flashView = document.getElementById("view-flashcards");
+  if (flashView.classList.contains("active")) {
+    if (e.key === "ArrowLeft") document.getElementById("prev-btn").click();
+    if (e.key === "ArrowRight") document.getElementById("next-btn").click();
+    if (e.key === " ") { e.preventDefault(); document.getElementById("flashcard").click(); }
+  }
+});
+</script>
+</body>
+</html>
